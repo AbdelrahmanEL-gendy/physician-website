@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PrimeCare Physician Solutions</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  html { font-family: 'Inter', system-ui, -apple-system, sans-serif; scroll-behavior: smooth; }
+  .icon { width: 1.25rem; height: 1.25rem; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .fade-up { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
+  .fade-up.in { opacity: 1; transform: translateY(0); }
+  .fade-scale { opacity: 0; transform: scale(.96); transition: opacity .6s ease, transform .6s ease; }
+  .fade-scale.in { opacity: 1; transform: scale(1); }
+</style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900">
+
+<!-- ─── ICON DEFS ─── -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-stethoscope" viewBox="0 0 24 24"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v8h4"/><path d="M18 9h2a2 2 0 0 1 2 2v11h-4"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-trending" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  </defs>
+</svg>
+
+<!-- ─── HEADER ─── -->
+<header class="bg-white border-b sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="h-10 w-10 rounded-2xl bg-slate-900 text-white flex items-center justify-center">
+        <svg class="icon" style="width:22px;height:22px"><use href="#i-stethoscope"/></svg>
+      </div>
+      <div>
+        <h1 class="text-xl font-bold">PrimeCare Physician Solutions</h1>
+        <p class="text-xs text-slate-500">Physician-led hospital coverage &amp; care solutions</p>
+      </div>
+    </div>
+    <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+      <a href="#services" class="hover:text-slate-600">Services</a>
+      <a href="#approach" class="hover:text-slate-600">Approach</a>
+      <a href="#providers" class="hover:text-slate-600">For Physicians</a>
+      <a href="#contact" class="hover:text-slate-600">Contact</a>
+    </nav>
+    <button class="rounded-2xl bg-slate-900 text-white px-4 py-2 text-sm font-medium hover:bg-slate-800 transition">Request Coverage</button>
+  </div>
+</header>
+
+<!-- ─── HERO ─── -->
+<section class="max-w-7xl mx-auto px-6 py-20 grid lg:grid-cols-2 gap-12 items-center">
+  <div class="fade-up">
+    <p class="uppercase tracking-wide text-sm font-semibold text-slate-500 mb-4">Hospitalist • Locums • Post-Acute Care</p>
+    <h2 class="text-5xl font-bold leading-tight mb-6">
+      Reliable physician coverage built by physicians who understand hospital medicine.
+    </h2>
+    <p class="text-lg text-slate-600 mb-8">
+      We help hospitals, rehab facilities, and post-acute partners stabilize coverage, reduce locums dependence, improve throughput, and provide dependable patient-centered care.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4">
+      <button class="rounded-2xl bg-slate-900 text-white px-6 py-3 font-medium hover:bg-slate-800 transition">Talk to Us</button>
+      <button class="rounded-2xl border border-slate-300 px-6 py-3 font-medium hover:bg-slate-100 transition">Join Our Physician Network</button>
+    </div>
+  </div>
+
+  <div class="fade-scale">
+    <div class="rounded-3xl shadow-xl bg-white">
+      <div class="p-8 space-y-6">
+        <div class="grid grid-cols-2 gap-4">
+          <div class="bg-slate-100 rounded-2xl p-5">
+            <svg class="icon mb-3"><use href="#i-clock"/></svg>
+            <h3 class="font-bold">Rapid Coverage</h3>
+            <p class="text-sm text-slate-600">Day, night, weekend, and urgent hospitalist coverage support.</p>
+          </div>
+          <div class="bg-slate-100 rounded-2xl p-5">
+            <svg class="icon mb-3"><use href="#i-users"/></svg>
+            <h3 class="font-bold">Vetted Physicians</h3>
+            <p class="text-sm text-slate-600">Experienced internists and hospitalists selected for quality and reliability.</p>
+          </div>
+          <div class="bg-slate-100 rounded-2xl p-5">
+            <svg class="icon mb-3"><use href="#i-shield"/></svg>
+            <h3 class="font-bold">Compliance Ready</h3>
+            <p class="text-sm text-slate-600">Credentialing, malpractice, documentation, and operational support.</p>
+          </div>
+          <div class="bg-slate-100 rounded-2xl p-5">
+            <svg class="icon mb-3"><use href="#i-trending"/></svg>
+            <h3 class="font-bold">Performance Focused</h3>
+            <p class="text-sm text-slate-600">Aligned around LOS, readmissions, quality metrics, and continuity.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SERVICES ─── -->
+<section id="services" class="bg-white py-20">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="max-w-3xl mb-12">
+      <h2 class="text-4xl font-bold mb-4">What We Provide</h2>
+      <p class="text-slate-600 text-lg">A scalable platform that begins with hospital coverage and can expand into post-acute care, outpatient follow-up, diagnostics, and care coordination.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6" id="servicesGrid"></div>
+  </div>
+</section>
+
+<!-- ─── APPROACH ─── -->
+<section id="approach" class="py-20">
+  <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
+    <div>
+      <h2 class="text-4xl font-bold mb-6">Our Approach</h2>
+      <p class="text-lg text-slate-600 mb-8">
+        We do not simply fill shifts. We build dependable physician coverage models that align with hospital operations, patient outcomes, and long-term workforce stability.
+      </p>
+      <div class="space-y-5" id="approachSteps"></div>
+    </div>
+
+    <div class="rounded-3xl shadow-lg bg-slate-900 text-white">
+      <div class="p-8">
+        <h3 class="text-2xl font-bold mb-4">Why Hospitals Partner With Us</h3>
+        <ul class="space-y-4 text-slate-200">
+          <li>• Reduce expensive, inconsistent locums dependence</li>
+          <li>• Stabilize day and night coverage</li>
+          <li>• Improve continuity among hospitalist physicians</li>
+          <li>• Support length-of-stay and readmission goals</li>
+          <li>• Build a long-term physician staffing pipeline</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PROVIDERS ─── -->
+<section id="providers" class="bg-white py-20">
+  <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12">
+    <div>
+      <h2 class="text-4xl font-bold mb-6">For Physicians</h2>
+      <p class="text-lg text-slate-600 mb-6">
+        Join a physician-led network designed for hospitalists and internists who want flexibility, fair compensation, and professionally managed opportunities.
+      </p>
+      <button class="rounded-2xl bg-slate-900 text-white px-5 py-2.5 font-medium hover:bg-slate-800 transition">Apply to Join</button>
+    </div>
+    <div class="grid sm:grid-cols-2 gap-5">
+      <div class="rounded-3xl border border-slate-200 bg-white"><div class="p-6"><h3 class="font-bold mb-2">Flexible Work</h3><p class="text-slate-600 text-sm">Locums, nocturnist, PRN, block scheduling, and recurring assignments.</p></div></div>
+      <div class="rounded-3xl border border-slate-200 bg-white"><div class="p-6"><h3 class="font-bold mb-2">Physician-Led</h3><p class="text-slate-600 text-sm">Built by physicians who understand workflow, burnout, and hospital realities.</p></div></div>
+      <div class="rounded-3xl border border-slate-200 bg-white"><div class="p-6"><h3 class="font-bold mb-2">Quality Facilities</h3><p class="text-slate-600 text-sm">We match physicians to facilities where expectations are clear and reasonable.</p></div></div>
+      <div class="rounded-3xl border border-slate-200 bg-white"><div class="p-6"><h3 class="font-bold mb-2">Growth Path</h3><p class="text-slate-600 text-sm">Opportunities may expand into leadership, medical directorship, and equity pathways.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section id="contact" class="py-20">
+  <div class="max-w-5xl mx-auto px-6 text-center">
+    <h2 class="text-4xl font-bold mb-4">Let's Build a Better Coverage Model</h2>
+    <p class="text-lg text-slate-600 mb-8">
+      Whether you are a hospital leader seeking coverage or a physician seeking flexible work, we would be glad to talk.
+    </p>
+    <div class="flex flex-col sm:flex-row justify-center gap-4 mb-8">
+      <button class="rounded-2xl bg-slate-900 text-white px-6 py-3 font-medium hover:bg-slate-800 transition inline-flex items-center justify-center">
+        <svg class="icon mr-2" style="width:18px;height:18px"><use href="#i-phone"/></svg> Schedule a Call
+      </button>
+      <button class="rounded-2xl border border-slate-300 px-6 py-3 font-medium hover:bg-slate-100 transition inline-flex items-center justify-center">
+        <svg class="icon mr-2" style="width:18px;height:18px"><use href="#i-mail"/></svg> Email Us
+      </button>
+    </div>
+    <p class="text-sm text-slate-500">PrimeCare Physician Solutions • Maryland and Mid-Atlantic region</p>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer class="bg-slate-900 text-slate-300 py-8">
+  <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between gap-4 text-sm">
+    <p>© 2026 PrimeCare Physician Solutions. All rights reserved.</p>
+    <p>Hospitalist Coverage • Locums Staffing • Post-Acute Care</p>
+  </div>
+</footer>
+
+<script>
+  const SERVICES = [
+    { title: "Hospitalist Coverage", text: "Reliable inpatient coverage for community hospitals, rural hospitals, and facilities with staffing gaps.", icon: "i-building" },
+    { title: "Locum Tenens Staffing", text: "Short-term and recurring physician staffing designed to reduce dependence on large agency locums.", icon: "i-clock" },
+    { title: "Nocturnist Support", text: "Night coverage solutions for admissions, cross-cover, and high-need shifts.", icon: "i-stethoscope" },
+    { title: "SNF & Rehab Rounding", text: "Post-acute physician coverage to support discharge continuity and reduce readmissions.", icon: "i-users" },
+    { title: "Care Coordination", text: "Bridge inpatient, post-discharge, and outpatient care through structured follow-up pathways.", icon: "i-shield" },
+    { title: "Growth Partnerships", text: "Future-ready partnerships around outpatient clinics, diagnostics, infusion, and specialty care access.", icon: "i-trending" }
+  ];
+
+  const STEPS = [
+    "Assess coverage gaps, census, admission burden, and current locums spend.",
+    "Design a right-sized staffing plan using consistent physicians, not random rotations.",
+    "Support credentialing, onboarding, scheduling, quality expectations, and documentation.",
+    "Track performance around throughput, readmissions, communication, and satisfaction."
+  ];
+
+  document.getElementById('servicesGrid').innerHTML = SERVICES.map(s => `
+    <div class="rounded-3xl shadow-sm hover:shadow-md transition border border-slate-200 bg-white">
+      <div class="p-7">
+        <div class="h-12 w-12 rounded-2xl bg-slate-900 text-white flex items-center justify-center mb-5">
+          <svg class="icon"><use href="#${s.icon}"/></svg>
+        </div>
+        <h3 class="text-xl font-bold mb-3">${s.title}</h3>
+        <p class="text-slate-600">${s.text}</p>
+      </div>
+    </div>
+  `).join('');
+
+  document.getElementById('approachSteps').innerHTML = STEPS.map((step, i) => `
+    <div class="flex gap-4 items-start">
+      <div class="h-8 w-8 rounded-full bg-slate-900 text-white flex items-center justify-center text-sm font-bold flex-shrink-0">${i + 1}</div>
+      <p class="text-slate-700">${step}</p>
+    </div>
+  `).join('');
+
+  // Trigger fade-in animations on load
+  window.addEventListener('load', () => {
+    document.querySelectorAll('.fade-up, .fade-scale').forEach(el => el.classList.add('in'));
+  });
+</script>
+
+</body>
+</html>
